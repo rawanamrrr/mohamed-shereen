@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&family=Inter:wght@200;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Crimson+Text:wght@600&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+
+    --card: transparent;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 215 20.2% 65.1%;
+  }
+}
+
+/* Arabic typography */
+/* (names use Aref Ruqaa calligraphy in Arabic) */
+@font-face {
+  font-family: "XB Shafigh";
+  src: url("./src/fonts/XBShafigh.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XB Shafigh";
+  src: url("./src/fonts/XBShafigh-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monsieur La Doulaise Local";
+  src: url("./src/fonts/MonsieurLaDoulaise-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] body * {
+  font-family: "XB Shafigh", "Amiri", "Times New Roman", serif;
+  letter-spacing: 0 !important;
+}
+
+/* Hide every browser's native "tap to play" button/UI on any unplayed video
+   (Safari and Chrome both show one by default on a controls-less <video>,
+   whether or not autoplay was attempted). We handle play/pause ourselves. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-panel,
+video::-internal-media-controls-overlay-cast-button {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* Soft bounce for the scroll hint in the hero (like the reference site) */
+@keyframes soft-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-soft-bounce {
+  animation: soft-bounce 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-bounce {
+    animation: none;
+  }
+}
+
+html[lang="ar"] .font-names,
+html[lang="ar"] .font-names * {
+  font-family: "Aref Ruqaa", "XB Shafigh", serif;
+}
+
+/* Soft glowing monogram */
+@keyframes soft-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(250, 246, 242, 0.3)); }
+  50% { filter: drop-shadow(0 0 16px rgba(232, 184, 192, 0.65)); }
+}
+
+.animate-soft-glow {
+  animation: soft-glow 4s ease-in-out infinite;
+}
+
+/* Gentle motion for hero backdrop */
+@keyframes ken-burns {
+  0% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.06) translateY(-1%); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-glow {
+    animation: none;
+    filter: drop-shadow(0 0 10px rgba(250, 246, 242, 0.45));
+  }
+  .animate-ken-burns {
+    animation: none;
+  }
+}
+
+/* Hero fills exactly the visible screen. On phones 100vh also counts the area behind
+   the browser's address bar, which made the hero taller than the screen (and its video
+   look zoomed in). svh is the visible height; vh is only for older browsers. */
+.hero-height {
+  height: 100vh;
+  height: 100svh;
+}
+
+/* Hero text: burgundy with a soft light glow, readable on the bright video. */
+.hero-text {
+  color: #490b1b;
+  text-shadow:
+    0 0 3px rgba(255, 249, 245, 0.9),
+    0 0 10px rgba(255, 249, 245, 0.8),
+    0 0 24px rgba(255, 249, 245, 0.7);
+}
+/* The small lines cross flowers and drapes, so their glow is denser. */
+.hero-text p,
+button.hero-text {
+  text-shadow:
+    0 0 2px #fff9f5,
+    0 0 4px #fff9f5,
+    0 0 7px #fff9f5,
+    0 0 7px #fff9f5,
+    0 0 12px #fff9f5,
+    0 0 12px #fff9f5,
+    0 0 20px rgba(255, 249, 245, 0.9),
+    0 0 20px rgba(255, 249, 245, 0.9);
+}
+button.hero-text svg {
+  filter: drop-shadow(0 0 2px #fff9f5) drop-shadow(0 0 4px #fff9f5);
+}
+/* English hero lettering: names drawn as shapes (HeroName), sturdy serif small lines.
+   Arabic keeps its own fonts. */
+.hero-name {
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(255, 249, 245, 0.75)) drop-shadow(0 0 7px rgba(255, 249, 245, 0.6));
+}
+[dir="ltr"] .hero-text p,
+[dir="ltr"] button.hero-text span {
+  font-family: "Crimson Text", "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  -webkit-text-stroke: 0.02em currentColor;
+}
