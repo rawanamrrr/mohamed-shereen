@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import openingPoster from "@/assets/opening-poster.webp";
 import heroStill from "@/assets/hero-still.webp";
 import openingHero from "@/assets/opening-hero.mp4";
-import envelopeBelow from "@/assets/envelope-below.webp";
-import heroFloor from "@/assets/hero-floor.webp";
 
 export const INTRO_OPENED_EVENT = "intro:opened"; // envelope tapped
 export const INTRO_FAMILIES_EVENT = "intro:families"; // flaps clear: show the families' invitation
@@ -27,13 +25,11 @@ const isIOS = () =>
   /iP(hone|ad|od)/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-const layer = "hero-picture absolute inset-0 h-full w-full max-w-none object-cover pointer-events-none";
-const below = "hero-below pointer-events-none absolute inset-x-0 bottom-0 hidden bg-cover bg-top tall:block";
+const layer = "absolute inset-0 h-full w-full max-w-none object-cover pointer-events-none";
 
 export const HeroVideo = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [painted, setPainted] = useState(false); // the video is showing real frames
-  const [opening, setOpening] = useState(false); // the envelope has been tapped
   const [still, setStill] = useState(false); // video unavailable: show a photo instead
 
   useEffect(() => {
@@ -96,7 +92,6 @@ export const HeroVideo = () => {
     const open = () => {
       if (opened) return;
       opened = true;
-      setOpening(true);
       if (!blobUrl) download.abort();
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         useStill();
@@ -149,13 +144,6 @@ export const HeroVideo = () => {
 
   return (
     <>
-      {/* Tall phones: the envelope's paper, then the stone floor, carry on below the picture. */}
-      <div aria-hidden="true" className={below} style={{ backgroundImage: `url(${envelopeBelow})` }}></div>
-      <div
-        aria-hidden="true"
-        className={`${below} transition-opacity delay-500 duration-700 ${opening ? "opacity-100" : "opacity-0"}`}
-        style={{ backgroundImage: `url(${heroFloor})` }}
-      ></div>
       <video
         ref={videoRef}
         src={openingHero}
