@@ -144,6 +144,20 @@ html[lang="ar"] .font-names * {
   height: 100svh;
 }
 
+/* Phones taller than the picture (often inside WhatsApp or Instagram): keep its full width
+   instead of zooming in to fill the height. The floor carries on below it. */
+@media (max-aspect-ratio: 9/16) {
+  .hero-picture {
+    bottom: auto;
+    height: 177.78vw;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 8.33vw);
+    mask-image: linear-gradient(to top, transparent, #000 8.33vw);
+  }
+  .hero-below { top: 169.44vw; }
+  /* The text moves up with the scene. */
+  .hero-lift { translate: 0 calc((100svh - 177.78vw) * -0.3); }
+}
+
 /* Wide screens: show the whole tall picture in the middle, melting into the envelope colour
    at its sides, instead of zooming into a slice of it. The text follows its size. */
 @media (min-aspect-ratio: 4/5) {

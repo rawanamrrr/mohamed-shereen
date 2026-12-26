@@ -97,7 +97,7 @@ export const FamiliesIntro = () => {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2.5 pb-[5svh] tab:pb-0 tab:pt-[4svh]">
-      <div className="hero-text hero-scale relative w-full max-w-[430px] wide:max-w-[390px] px-2 text-center tab:max-w-[560px]">
+      <div className="hero-text hero-scale hero-lift relative w-full max-w-[430px] wide:max-w-[390px] px-2 text-center tab:max-w-[560px]">
         <Line phase={phase} enter={0} leave={0}>
           <p className={small}>{t("hero.familiesOf")}</p>
         </Line>

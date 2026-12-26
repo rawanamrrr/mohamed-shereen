@@ -7,7 +7,7 @@ export const HeroTitle = () => {
   // Fixed-height boxes, so the names sit where the text did.
   const nameBox = "flex h-[127px] items-center justify-center text-6xl tab:h-32 tab:text-8xl";
   return (
-    <div className="hero-text hero-scale relative top-4 [@media(max-height:600px)]:-top-3 tab:-top-4 items-center box-border caret-transparent flex flex-col min-h-[auto] min-w-[auto] outline-[3px] text-center z-10">
+    <div className="hero-text hero-scale hero-lift relative top-4 [@media(max-height:600px)]:-top-3 tab:-top-4 items-center box-border caret-transparent flex flex-col min-h-[auto] min-w-[auto] outline-[3px] text-center z-10">
       <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0} className="relative top-2 [@media(max-height:600px)]:top-6 tab:-top-2 text-base font-bold box-border caret-transparent tracking-[1.2px] ltr:pl-[1.2px] tab:ltr:pl-[17px] leading-5 min-h-[auto] min-w-[auto] outline-[3px] uppercase mb-4 tab:text-lg tab:tracking-[6.3px] tab:leading-7">
         {t("hero.theWeddingOf")}
       </Reveal>
