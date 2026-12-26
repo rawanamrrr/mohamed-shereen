@@ -25,7 +25,7 @@ export const HeroSection = () => {
     <>
       {onTop && <div aria-hidden="true" className="fixed inset-0 z-[65] bg-[#5B2D39]"></div>}
       <section
-        className={`hero-height relative items-center box-border caret-transparent flex justify-center outline-[3px] overflow-hidden ${onTop ? "z-[70] bg-[#5B2D39]" : "bg-[#3A1B23]"}`}
+        className={`hero-height relative items-center box-border caret-transparent flex justify-center outline-[3px] overflow-hidden bg-[#5B2D39] ${onTop ? "z-[70]" : ""}`}
       >
         <HeroVideo />
         <FamiliesIntro />

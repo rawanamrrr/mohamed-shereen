@@ -54,5 +54,12 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // The hero picture is tall, like a phone. "wide" = computers and sideways screens, where
+    // it is shown whole in the middle; "tab" = upright tablets, where it fills the screen.
+    ({ addVariant }) => {
+      addVariant("wide", "@media (min-aspect-ratio: 4/5)");
+      addVariant("tab", "@media (min-width: 768px) and (max-aspect-ratio: 799/1000)");
+    },
+  ],
 };

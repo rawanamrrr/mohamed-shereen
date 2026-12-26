@@ -68,26 +68,26 @@ export const FamiliesIntro = () => {
   if (phase === "gone") return null;
 
   const small =
-    "text-base font-bold uppercase leading-6 tracking-[1.6px] max-[339px]:text-sm md:text-lg md:tracking-[4.5px] md:leading-7";
+    "text-base font-bold uppercase leading-6 tracking-[1.6px] max-[339px]:text-sm tab:text-lg tab:tracking-[4.5px] tab:leading-7";
   // Keeps the names off the dark drapes; the Arabic ones are shorter, so they come in further.
-  const inset = lang === "ar" ? "mx-[11%]" : "mx-[5.5%] md:mx-[2.5%]";
+  const inset = lang === "ar" ? "mx-[11%]" : "mx-[5.5%] tab:mx-[2.5%]";
   const family = (side: "left" | "right") => (
     <div dir={lang === "ar" ? "rtl" : "ltr"}>
       {/* The right one is nudged sideways, clear of the palm tree behind it. */}
       <p
-        className={`relative text-base font-bold leading-6 md:text-xl ${side === "right" ? "left-8 md:-left-12" : ""}`}
+        className={`relative text-base font-bold leading-6 tab:text-xl ${side === "right" ? "left-8 tab:-left-12" : ""}`}
         style={{ textShadow: "none" }}
       >
         {t("hero.familyTitle")}
       </p>
       {lang === "en" ? (
-        <div className="mt-1.5 text-[clamp(36px,11vw,52px)] md:mt-2 md:text-6xl">
+        <div className="mt-1.5 text-[clamp(36px,11vw,52px)] wide:text-[43px] tab:mt-2 tab:text-6xl">
           <FamilyName shape={NAMES[side].first} label={t(`hero.family.${side}.first`)} />
           <div className="h-[0.42em]"></div>
           <FamilyName shape={NAMES[side].last} label={t(`hero.family.${side}.last`)} />
         </div>
       ) : (
-        <div className="font-names text-[clamp(36px,11vw,52px)] leading-[1.15] md:text-6xl md:leading-[1.15]">
+        <div className="font-names text-[clamp(36px,11vw,52px)] wide:text-[43px] leading-[1.15] tab:text-6xl tab:leading-[1.15]">
           <span className="block">{t(`hero.family.${side}.first`)}</span>
           <span className="block whitespace-nowrap">{t(`hero.family.${side}.last`)}</span>
         </div>
@@ -96,15 +96,15 @@ export const FamiliesIntro = () => {
   );
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2.5 pb-[5svh] md:pb-0 md:pt-[4svh]">
-      <div className="hero-text relative w-full max-w-[430px] px-2 text-center md:max-w-[560px]">
+    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2.5 pb-[5svh] tab:pb-0 tab:pt-[4svh]">
+      <div className="hero-text hero-scale relative w-full max-w-[430px] wide:max-w-[390px] px-2 text-center tab:max-w-[560px]">
         <Line phase={phase} enter={0} leave={0}>
           <p className={small}>{t("hero.familiesOf")}</p>
         </Line>
         {/* Stepped: left family on top, "&" in the middle, right family lower. The sides
             are the same in both languages. Equal space above and below keeps them centred
             between the two sentences. */}
-        <div dir="ltr" className="my-[calc(36px+6.5svh)] flex flex-col [@media(max-height:600px)]:my-[calc(22px+6.5svh)] md:my-[calc(36px+11svh)]">
+        <div dir="ltr" className="my-[calc(36px+6.5svh)] flex flex-col [@media(max-height:600px)]:my-[calc(22px+6.5svh)] tab:my-[calc(36px+11svh)] wide:my-[91px]">
           <Line phase={phase} enter={0.25} leave={0.06} className={`self-start ${inset}`}>
             {family("left")}
           </Line>
@@ -112,7 +112,7 @@ export const FamiliesIntro = () => {
             phase={phase}
             enter={0.45}
             leave={0.09}
-            className="relative z-10 -mb-[4.1rem] mt-3 flex justify-center text-4xl max-[339px]:text-3xl md:-mb-20 md:mt-4 md:text-5xl"
+            className="relative z-10 -mb-[4.1rem] mt-3 flex justify-center text-4xl max-[339px]:text-3xl tab:-mb-20 tab:mt-4 tab:text-5xl"
           >
             {lang === "en" ? (
               <HeroName shape="amp" label={t("names.and")} />

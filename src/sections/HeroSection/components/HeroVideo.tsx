@@ -25,7 +25,7 @@ const isIOS = () =>
   /iP(hone|ad|od)/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-const layer = "absolute inset-0 h-full w-full max-w-none object-cover pointer-events-none";
+const layer = "hero-picture absolute inset-0 h-full w-full max-w-none object-cover pointer-events-none";
 
 export const HeroVideo = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
