@@ -96,7 +96,7 @@ export const FamiliesIntro = () => {
   );
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2.5 pb-[5svh] md:pb-0 md:pt-[4svh]">
+    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2.5 pb-[calc(var(--hero-h)*0.05)] md:pb-0 md:pt-[calc(var(--hero-h)*0.04)]">
       <div className="hero-text relative w-full max-w-[430px] px-2 text-center md:max-w-[560px]">
         <Line phase={phase} enter={0} leave={0}>
           <p className={small}>{t("hero.familiesOf")}</p>
@@ -104,7 +104,7 @@ export const FamiliesIntro = () => {
         {/* Stepped: left family on top, "&" in the middle, right family lower. The sides
             are the same in both languages. Equal space above and below keeps them centred
             between the two sentences. */}
-        <div dir="ltr" className="my-[calc(36px+6.5svh)] flex flex-col [@media(max-height:600px)]:my-[calc(22px+6.5svh)] md:my-[calc(36px+11svh)]">
+        <div dir="ltr" className="my-[calc(36px+var(--hero-h)*0.065)] flex flex-col [@media(max-height:600px)]:my-[calc(22px+var(--hero-h)*0.065)] md:my-[calc(36px+var(--hero-h)*0.11)]">
           <Line phase={phase} enter={0.25} leave={0.06} className={`self-start ${inset}`}>
             {family("left")}
           </Line>

@@ -138,10 +138,17 @@ html[lang="ar"] .font-names * {
 
 /* Hero fills exactly the visible screen. On phones 100vh also counts the area behind
    the browser's address bar, which made the hero taller than the screen (and its video
-   look zoomed in). svh is the visible height; vh is only for older browsers. */
+   look zoomed in). svh is the visible height; vh is only for older browsers.
+   Some iPhones report the whole screen as svh too, so the height really measured on the
+   phone (--screen-h, see useScreenHeight) is used whenever it is smaller. */
 .hero-height {
-  height: 100vh;
-  height: 100svh;
+  --hero-h: min(100vh, var(--screen-h, 100vh));
+  height: var(--hero-h);
+}
+@supports (height: 100svh) {
+  .hero-height {
+    --hero-h: min(100svh, var(--screen-h, 100svh));
+  }
 }
 
 /* Hero text: burgundy with a soft light glow, readable on the bright video. */

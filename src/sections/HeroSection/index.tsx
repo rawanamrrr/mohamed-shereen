@@ -4,10 +4,12 @@ import { HeroVideo, INTRO_FINISHED_EVENT } from "@/sections/HeroSection/componen
 import { FamiliesIntro } from "@/sections/HeroSection/components/FamiliesIntro";
 import { HeroTitle } from "@/sections/HeroSection/components/HeroTitle";
 import { HeroRsvpButton } from "@/sections/HeroSection/components/HeroRsvpButton";
+import { useScreenHeight } from "@/sections/HeroSection/useScreenHeight";
 
 export const HeroSection = () => {
   // While the envelope is up, the hero sits above everything else on the page.
   const [onTop, setOnTop] = useState(true);
+  useScreenHeight();
 
   useEffect(() => {
     let id = 0;
