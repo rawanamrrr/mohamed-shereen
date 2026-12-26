@@ -17,12 +17,12 @@ export const DressCodeCard = () => {
         alt="Dress code illustration"
         className="relative box-border caret-transparent max-w-full outline-[3px] w-full z-10 -mb-8"
       />
-      <div className="relative rounded-[32px] border-2 border-[#4A2236]/20 bg-[#FFFDFB] px-8 pb-9 pt-12 text-[#4A2236] shadow-[0_8px_30px_-6px_rgba(74,34,54,0.1)] z-0">
+      <div className="relative rounded-[32px] border-2 border-[#5B2D39]/20 bg-[#FFFDFB] px-8 pb-9 pt-12 text-[#5B2D39] shadow-[0_8px_30px_-6px_rgba(91,45,57,0.1)] z-0">
         {/* Decorative top bow/flourish inspired by ornamental frame */}
         <svg
           aria-hidden="true"
           viewBox="0 0 120 24"
-          className="mx-auto mb-4 h-5 w-28 text-[#4A2236]/60"
+          className="mx-auto mb-4 h-5 w-28 text-[#5B2D39]/60"
           fill="none"
         >
           <path
@@ -38,24 +38,24 @@ export const DressCodeCard = () => {
           />
         </svg>
 
-        <p className="font-span text-sm font-semibold uppercase tracking-[2.4px] text-[#6E3852]">
+        <p className="font-span text-sm font-semibold uppercase tracking-[2.4px] text-[#7A4250]">
           {t("dress.attire")}
         </p>
 
         {/* Diamond separator */}
         <div className="my-4 flex justify-center" aria-hidden="true">
           <div className="relative h-4 w-4">
-            <div className="absolute inset-0 rotate-45 rounded-[2px] border border-[#4A2236]/35" />
+            <div className="absolute inset-0 rotate-45 rounded-[2px] border border-[#5B2D39]/35" />
             <div className="absolute inset-0 rotate-45 rounded-[2px] bg-[#E8B8C0]/40 blur-[2px]" />
           </div>
         </div>
 
-        <p className="text-lg leading-[28px] text-[#4A2236]">
+        <p className="text-lg leading-[28px] text-[#5B2D39]">
           {t("dress.desc")}
         </p>
 
-        <div className="mt-6 border-t border-[#4A2236]/10 pt-5">
-          <p className="mb-3 text-xs uppercase tracking-[2px] text-[#6E3852]">
+        <div className="mt-6 border-t border-[#5B2D39]/10 pt-5">
+          <p className="mb-3 text-xs uppercase tracking-[2px] text-[#7A4250]">
             {t("dress.palette")}
           </p>
           <div className="flex items-center justify-center gap-3">
@@ -64,7 +64,7 @@ export const DressCodeCard = () => {
                 key={swatch.hex}
                 title={swatch.name}
                 aria-label={swatch.name}
-                className={`h-8 w-8 rounded-full shadow-sm ${swatch.border ? "border border-[#4A2236]/20" : ""}`}
+                className={`h-8 w-8 rounded-full shadow-sm ${swatch.border ? "border border-[#5B2D39]/20" : ""}`}
                 style={{ backgroundColor: swatch.hex }}
               />
             ))}

@@ -10,9 +10,9 @@ const OPEN_MS = 700;
 type Answer = "yes" | "no";
 
 const labelClass =
-  "mb-3 block font-span text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6E3852]";
+  "mb-3 block font-span text-[11px] font-semibold uppercase tracking-[0.28em] text-[#7A4250]";
 const inputClass =
-  "w-full border border-[#4A2236]/30 bg-[#FFFDFB]/60 px-4 py-3 text-center font-span text-base text-[#4A2236] placeholder:text-[#6E3852]/45 focus:border-[#4A2236]/75 focus:outline-none";
+  "w-full border border-[#5B2D39]/30 bg-[#FFFDFB]/60 px-4 py-3 text-center font-span text-base text-[#5B2D39] placeholder:text-[#7A4250]/45 focus:border-[#5B2D39]/75 focus:outline-none";
 
 const Radio = ({
   name,
@@ -27,7 +27,7 @@ const Radio = ({
   onChange: () => void;
   children: string;
 }) => (
-  <label className="flex cursor-pointer items-center justify-center gap-3 py-1.5 font-span text-base text-[#4A2236]">
+  <label className="flex cursor-pointer items-center justify-center gap-3 py-1.5 font-span text-base text-[#5B2D39]">
     <input
       type="radio"
       name={name}
@@ -36,8 +36,8 @@ const Radio = ({
       onChange={onChange}
       className="peer sr-only"
     />
-    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#4A2236]/50 peer-checked:border-[#4A2236] peer-focus-visible:ring-2 peer-focus-visible:ring-[#4A2236]/40 [&>span]:peer-checked:opacity-100">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#4A2236] opacity-0 transition-opacity" />
+    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#5B2D39]/50 peer-checked:border-[#5B2D39] peer-focus-visible:ring-2 peer-focus-visible:ring-[#5B2D39]/40 [&>span]:peer-checked:opacity-100">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#5B2D39] opacity-0 transition-opacity" />
     </span>
     {children}
   </label>
@@ -102,10 +102,10 @@ export const RsvpSection = () => {
         <div className="mx-auto max-w-2xl">
           <Reveal variant="down">
             <div className="mb-10 flex flex-col items-center text-center">
-              <h2 className="font-classic_script_mn text-5xl leading-[48px] text-[#4A2236] md:text-7xl md:leading-[72px]">
+              <h2 className="font-classic_script_mn text-5xl leading-[48px] text-[#5B2D39] md:text-7xl md:leading-[72px]">
                 {t("hero.rsvp")}
               </h2>
-              <p className="mt-4 max-w-md font-span text-[15px] leading-[24.375px] text-[#6E3852]">
+              <p className="mt-4 max-w-md font-span text-[15px] leading-[24.375px] text-[#7A4250]">
                 {t("rsvp.intro")}
               </p>
             </div>
@@ -135,7 +135,7 @@ export const RsvpSection = () => {
                 style={{ opacity: open ? 1 : 0 }}
               />
               <span
-                className="absolute inset-x-0 -bottom-7 block font-span text-[11px] font-light uppercase leading-[15.5px] tracking-[3.2px] text-[#6E3852] transition-opacity duration-300"
+                className="absolute inset-x-0 -bottom-7 block font-span text-[11px] font-light uppercase leading-[15.5px] tracking-[3.2px] text-[#7A4250] transition-opacity duration-300"
                 style={{ opacity: open ? 0 : 1 }}
               >
                 {t("rsvp.tapOpen")}
@@ -156,12 +156,12 @@ export const RsvpSection = () => {
             <div className="overflow-hidden">
               {done ? (
                 <div className="mx-auto max-w-md py-10 text-center">
-                  <p className="font-span text-3xl text-[#4A2236]">
+                  <p className="font-span text-3xl text-[#5B2D39]">
                     {coming
                       ? `${t("rsvp.thankYouYes")} ${name.trim()}.`
                       : `${t("rsvp.thankYouNo")} ${name.trim()}.`}
                   </p>
-                  <p className="mt-3 font-span text-[14px] font-light text-[#6E3852]">
+                  <p className="mt-3 font-span text-[14px] font-light text-[#7A4250]">
                     {coming ? t("rsvp.cantWait") : t("rsvp.missed")}
                   </p>
                 </div>
@@ -239,10 +239,10 @@ export const RsvpSection = () => {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="inline-flex cursor-pointer flex-col items-center bg-transparent p-0 text-[#4A2236] transition-opacity hover:opacity-80 disabled:opacity-60"
+                    className="inline-flex cursor-pointer flex-col items-center bg-transparent p-0 text-[#5B2D39] transition-opacity hover:opacity-80 disabled:opacity-60"
                   >
-                    <span className="relative block border border-[#4A2236]/45 p-[3px]">
-                      <span className="block border border-[#4A2236]/25 bg-[#FFFDFB]/40 px-10 py-3">
+                    <span className="relative block border border-[#5B2D39]/45 p-[3px]">
+                      <span className="block border border-[#5B2D39]/25 bg-[#FFFDFB]/40 px-10 py-3">
                         <span className="block font-span text-[11px] font-medium uppercase leading-[15.5px] tracking-[3.2px]">
                           {sending ? t("rsvp.sending") : t("rsvp.sendBtn")}
                         </span>

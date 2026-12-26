@@ -9,7 +9,7 @@ export const HeroTitle = () => {
   return (
     <div className="hero-text relative top-4 [@media(max-height:600px)]:-top-3 md:-top-4 items-center box-border caret-transparent flex flex-col min-h-[auto] min-w-[auto] outline-[3px] text-center z-10">
       <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0} className="relative top-2 [@media(max-height:600px)]:top-6 md:-top-2 text-base font-bold box-border caret-transparent tracking-[1.2px] ltr:pl-[1.2px] md:ltr:pl-[17px] leading-5 min-h-[auto] min-w-[auto] outline-[3px] uppercase mb-4 md:text-lg md:tracking-[6.3px] md:leading-7">
-        {t("hero.weAreGettingMarried")}
+        {t("hero.theWeddingOf")}
       </Reveal>
       <div className="text-6xl box-border caret-transparent leading-[75px] min-h-[auto] min-w-[auto] outline-[3px] font-classic_script_mn md:text-8xl md:leading-[96px]">
         <Reveal as="span" trigger="intro" variant="bloom" duration={1.1} delay={0.18} className={lang === "en" ? nameBox : "font-names text-6xl box-border caret-transparent block leading-[95px] pl-8 pr-10 py-4 overflow-visible outline-[3px] md:text-8xl md:leading-[96px]"}>

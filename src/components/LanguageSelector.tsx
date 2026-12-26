@@ -18,7 +18,7 @@ export const LanguageSelector = () => {
       dir="ltr"
       role="group"
       aria-label={t("lang.switchTo")}
-      className={`fixed top-4 right-4 z-[60] transition-opacity duration-700 delay-700 ${visible ? "opacity-100" : "pointer-events-none opacity-0"} flex overflow-hidden rounded-full bg-[#4A2236]/95 text-xs font-black text-[#FAF6F2] shadow-lg backdrop-blur-sm`}
+      className={`fixed top-4 right-4 z-[60] transition-opacity duration-700 delay-700 ${visible ? "opacity-100" : "pointer-events-none opacity-0"} flex overflow-hidden rounded-full bg-[#5B2D39]/95 text-xs font-black text-[#FAF6F2] shadow-lg backdrop-blur-sm`}
     >
       {(["en", "ar"] as const).map((code) => (
         <button
@@ -27,7 +27,7 @@ export const LanguageSelector = () => {
           onClick={() => setLang(code)}
           aria-pressed={lang === code}
           className={`px-3 py-2 tracking-widest transition-colors ${
-            lang === code ? "bg-[#FAF6F2] text-[#4A2236]" : "bg-transparent"
+            lang === code ? "bg-[#FAF6F2] text-[#5B2D39]" : "bg-transparent"
           }`}
         >
           {code === "en" ? "EN" : "عربي"}

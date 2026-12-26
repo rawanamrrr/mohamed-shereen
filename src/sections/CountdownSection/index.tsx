@@ -37,7 +37,7 @@ export const CountdownSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#4A2236] box-border caret-transparent outline-[3px] overflow-hidden px-6 py-20 md:px-12 md:py-32"
+      className="bg-[#5B2D39] box-border caret-transparent outline-[3px] overflow-hidden px-6 py-20 md:px-12 md:py-32"
     >
       <ConfettiBurst active={introDone && inView} />
       <div className="box-border caret-transparent max-w-4xl outline-[3px] text-center mx-auto px-4">

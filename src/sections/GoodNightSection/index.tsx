@@ -24,21 +24,21 @@ export const GoodNightSection = () => {
       />
 
       <Reveal variant="scale">
-        <div className="relative z-[1] mx-auto max-w-[340px] bg-[url('https://motherofpearl.thedigitalyes.com/__l5e/assets-v1/52d29df6-7256-45ed-9a6c-da77faa33886/transport-paper-card.png')] bg-cover bg-center px-8 py-14 text-center shadow-[rgba(74,34,54,0.35)_0px_10px_30px_-12px] md:max-w-md md:px-12 md:py-16">
+        <div className="relative z-[1] mx-auto max-w-[340px] bg-[url('https://motherofpearl.thedigitalyes.com/__l5e/assets-v1/52d29df6-7256-45ed-9a6c-da77faa33886/transport-paper-card.png')] bg-cover bg-center px-8 py-14 text-center shadow-[rgba(91,45,57,0.35)_0px_10px_30px_-12px] md:max-w-md md:px-12 md:py-16">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-white/50"></div>
           <div
             aria-hidden="true"
-            className="mx-auto aspect-[400/388] w-32 max-w-full bg-[#4A2236] opacity-90 md:w-40"
+            className="mx-auto aspect-[400/388] w-32 max-w-full bg-[#5B2D39] opacity-90 md:w-40"
             style={{
               WebkitMask: `url(${babyIcon}) center / contain no-repeat`,
               mask: `url(${babyIcon}) center / contain no-repeat`,
             }}
           />
-          <h2 className="mt-10 font-span text-4xl leading-tight text-[#4A2236] md:text-6xl">
+          <h2 className="mt-10 font-span text-4xl leading-tight text-[#5B2D39] md:text-6xl">
             {t("note.title")}
           </h2>
           <p
-            className={`mx-auto mt-5 max-w-[280px] text-balance leading-[1.15] text-[#4A2236] md:max-w-[340px] ${
+            className={`mx-auto mt-5 max-w-[280px] text-balance leading-[1.15] text-[#5B2D39] md:max-w-[340px] ${
               lang === "ar"
                 ? "font-names text-4xl md:text-5xl"
                 : "font-monsieur_la_doulaise_local text-5xl md:text-7xl"

@@ -28,7 +28,7 @@ const icsLines = [
 const calendarUrl = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsLines.join(CRLF));
 
 const buttonClass =
-  "font-span flex w-full items-center justify-center gap-2 rounded-md border border-[#4A2236]/15 bg-[#F1E7E9] px-4 py-2.5 text-sm text-[#4A2236] transition-colors hover:bg-[#E8D8DC]";
+  "font-span flex w-full items-center justify-center gap-2 rounded-md border border-[#5B2D39]/15 bg-[#F1E7E9] px-4 py-2.5 text-sm text-[#5B2D39] transition-colors hover:bg-[#E8D8DC]";
 
 export const LocationActions = () => {
   const { t } = useLanguage();

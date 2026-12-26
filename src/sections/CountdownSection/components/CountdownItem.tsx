@@ -5,7 +5,7 @@ export type CountdownItemProps = {
 
 export const CountdownItem = (props: CountdownItemProps) => {
   return (
-    <div className="box-border caret-transparent min-h-[auto] min-w-[auto] rounded-xl border border-[#E8B8C0]/25 bg-[#3B192A]/40 px-2 py-4 shadow-sm md:p-6">
+    <div className="box-border caret-transparent min-h-[auto] min-w-[auto] rounded-xl border border-[#E8B8C0]/25 bg-[#47202B]/40 px-2 py-4 shadow-sm md:p-6">
       <span className="text-[#FAF6F2] text-3xl font-light box-border caret-transparent block leading-9 outline-[3px] md:text-6xl md:leading-[60px]">
         {props.value}
       </span>

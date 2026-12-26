@@ -2,8 +2,8 @@ import { useLanguage } from "@/i18n";
 export const Credit = () => {
   const { t } = useLanguage();
   return (
-    <div className="bg-[#FFFDFB] box-border caret-transparent outline-[3px] text-center border-[#4A2236]/10 py-4 border-t border-solid">
-      <p className="text-[#6E3852]/80 text-xs font-medium box-border caret-transparent leading-4 opacity-100 outline-[3px] md:opacity-0">
+    <div className="bg-[#FFFDFB] box-border caret-transparent outline-[3px] text-center border-[#5B2D39]/10 py-4 border-t border-solid">
+      <p className="text-[#7A4250]/80 text-xs font-medium box-border caret-transparent leading-4 opacity-100 outline-[3px] md:opacity-0">
         {t("credit.madeBy")}{" "}
         <a
           href="https://invitations.digitivaa.com/"

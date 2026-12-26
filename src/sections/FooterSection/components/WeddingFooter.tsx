@@ -16,19 +16,19 @@ export const WeddingFooter = () => {
         style={{ background: "linear-gradient(to bottom, #FAF6F2, transparent)" }}
       ></div>
       <Reveal variant="down">
-        <div className="items-center box-border caret-transparent flex flex-col min-h-[auto] min-w-[auto] pt-6 px-4 text-[#4A2236]">
-          <p className="font-span text-2xl italic leading-relaxed text-[#4A2236] md:text-4xl">
+        <div className="items-center box-border caret-transparent flex flex-col min-h-[auto] min-w-[auto] pt-6 px-4 text-[#5B2D39]">
+          <p className="font-span text-2xl italic leading-relaxed text-[#5B2D39] md:text-4xl">
             {t("footer.cantWait")}
           </p>
 
           <div className="my-5 flex items-center justify-center gap-5" aria-hidden="true">
-            <div className="h-px w-20 bg-gradient-to-r from-transparent via-[#4A2236]/60 to-[#4A2236]" />
+            <div className="h-px w-20 bg-gradient-to-r from-transparent via-[#5B2D39]/60 to-[#5B2D39]" />
             <Heart
               size={20}
               fill="#681F31"
               className="animate-pulse text-[#681F31]"
             />
-            <div className="h-px w-20 bg-gradient-to-l from-transparent via-[#4A2236]/60 to-[#4A2236]" />
+            <div className="h-px w-20 bg-gradient-to-l from-transparent via-[#5B2D39]/60 to-[#5B2D39]" />
           </div>
 
           <img
@@ -39,7 +39,7 @@ export const WeddingFooter = () => {
           <p className="text-3xl box-border caret-transparent leading-9 mt-1 mb-1 font-names">
             {t("names.first")} {t("names.and")} {t("names.second")}
           </p>
-          <p className="text-sm box-border caret-transparent tracking-[0.35px] leading-5 text-[#6E3852]">
+          <p className="text-sm box-border caret-transparent tracking-[0.35px] leading-5 text-[#7A4250]">
             {t("hero.date")}
           </p>
         </div>

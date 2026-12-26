@@ -4,8 +4,9 @@ import { ToastList } from "@/components/ToastList";
 import { MusicButton } from "@/components/MusicButton";
 import { MainContent } from "@/sections/MainContent";
 import { INTRO_OPENED_EVENT } from "@/sections/HeroSection/components/HeroVideo";
+import backgroundMusic from "@/assets/background-music.mp3";
 
-const MUSIC_SRC = "https://lafincapremium.thedigitalyes.com/assets/intro-music-CzqJOUtA.mp3";
+const MUSIC_SRC = backgroundMusic;
 
 export const AppChrome = () => {
   const audioRef = useRef<HTMLAudioElement>(null);

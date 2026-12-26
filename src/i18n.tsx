@@ -5,7 +5,14 @@ export type Lang = "en" | "ar";
 // Add new keys here and use them with t("key") in any component.
 const translations = {
   en: {
-    "hero.weAreGettingMarried": "We are getting married",
+    "hero.familiesOf": "Families of",
+    "hero.familyTitle": "Dr/",
+    "hero.family.left.first": "Yahia",
+    "hero.family.left.last": "Sharabash",
+    "hero.family.right.first": "Nagy",
+    "hero.family.right.last": "Abouelhana",
+    "hero.inviteYou": "Invite you to celebrate",
+    "hero.theWeddingOf": "The wedding of",
     "hero.inShaaAllah": "Insha’Allah",
     "hero.rsvp": "Confirm your attendance",
     "overlay.tapToOpen": "Tap to open",
@@ -115,7 +122,14 @@ const translations = {
     "sch.party2Time": "6:00 PM - 7:30 PM",
   },
   ar: {
-    "hero.weAreGettingMarried": "نتشرف بدعوتكم لزفافنا",
+    "hero.familiesOf": "عائلتا",
+    "hero.familyTitle": "د/",
+    "hero.family.left.first": "يحيى",
+    "hero.family.left.last": "شرباش",
+    "hero.family.right.first": "ناجي",
+    "hero.family.right.last": "أبو الهنا",
+    "hero.inviteYou": "تتشرفان بدعوتكم للاحتفال",
+    "hero.theWeddingOf": "حفل زفاف",
     "hero.inShaaAllah": "إن شاء الله",
     "hero.rsvp": "أكد حضورك",
     "overlay.tapToOpen": "اضغط للفتح",

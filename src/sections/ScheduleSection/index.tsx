@@ -9,10 +9,10 @@ export const ScheduleSection = () => {
     <section className="box-border overflow-hidden bg-[#FAF6F2] py-16 md:py-24">
       <Reveal variant="down">
         <div className="mx-auto mb-14 max-w-screen-lg px-6 text-center">
-          <h2 className="mb-3 font-classic_script_mn text-5xl leading-[48px] text-[#4A2236] md:text-6xl md:leading-[60px]">
+          <h2 className="mb-3 font-classic_script_mn text-5xl leading-[48px] text-[#5B2D39] md:text-6xl md:leading-[60px]">
             {t("sch.title")}
           </h2>
-          <p className="font-span text-sm uppercase leading-5 tracking-[2px] text-[#6E3852]">
+          <p className="font-span text-sm uppercase leading-5 tracking-[2px] text-[#7A4250]">
             {t("hero.date")}
           </p>
         </div>

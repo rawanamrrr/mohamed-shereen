@@ -17,6 +17,17 @@
         "dev"
       ],
       "port": 5173
+    },
+    {
+      "name": "mohamed-shereen",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "3010",
+        "--strictPort"
+      ],
+      "port": 3010
     }
   ]
 }

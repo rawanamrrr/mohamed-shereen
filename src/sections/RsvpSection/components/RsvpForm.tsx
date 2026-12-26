@@ -5,8 +5,8 @@ import { DrawingPad } from "@/sections/RsvpSection/components/DrawingPad";
 import { AttendanceOptions } from "@/sections/RsvpSection/components/AttendanceOptions";
 
 const fieldClass =
-  "w-full rounded-md border border-[#4A2236]/15 bg-[#F4ECEE] px-4 py-3 text-sm text-[#3E1B2C] placeholder:text-[#4A2236]/40 outline-none focus:border-[#4A2236]/50";
-const labelClass = "mb-2 block text-sm text-[#4A2236]";
+  "w-full rounded-md border border-[#5B2D39]/15 bg-[#F4ECEE] px-4 py-3 text-sm text-[#4A222D] placeholder:text-[#5B2D39]/40 outline-none focus:border-[#5B2D39]/50";
+const labelClass = "mb-2 block text-sm text-[#5B2D39]";
 
 export const RsvpForm = () => {
   const { t } = useLanguage();
@@ -43,14 +43,14 @@ export const RsvpForm = () => {
 
   if (sent) {
     return (
-      <div className="font-span rounded-xl border border-[#4A2236]/10 bg-[#FFFDFB] px-6 py-12 text-center text-[#4A2236] shadow-sm">
+      <div className="font-span rounded-xl border border-[#5B2D39]/10 bg-[#FFFDFB] px-6 py-12 text-center text-[#5B2D39] shadow-sm">
         <p className="text-xl">{t("rsvp.thanks")}</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="font-span rounded-xl border border-[#4A2236]/10 bg-[#FFFDFB] px-6 py-8 shadow-sm">
+    <form onSubmit={handleSubmit} className="font-span rounded-xl border border-[#5B2D39]/10 bg-[#FFFDFB] px-6 py-8 shadow-sm">
       <div className="mb-5">
         <label htmlFor="rsvp-name" className={labelClass}>
           {t("rsvp.name")}
@@ -96,8 +96,8 @@ export const RsvpForm = () => {
               aria-pressed={messageType === type}
               className={`flex-1 rounded-md border py-2 text-xs transition-colors ${
                 messageType === type
-                  ? "border-[#4A2236] bg-[#4A2236] text-[#FAF6F2]"
-                  : "border-[#4A2236]/20 bg-transparent text-[#4A2236]"
+                  ? "border-[#5B2D39] bg-[#5B2D39] text-[#FAF6F2]"
+                  : "border-[#5B2D39]/20 bg-transparent text-[#5B2D39]"
               }`}
             >
               {t(type === "written" ? "rsvp.written" : "rsvp.drawn")}
@@ -123,7 +123,7 @@ export const RsvpForm = () => {
       <button
         type="submit"
         disabled={sending}
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-[#4A2236] px-4 py-3 text-sm text-[#FAF6F2] transition-colors hover:bg-[#5D2C43] disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-[#5B2D39] px-4 py-3 text-sm text-[#FAF6F2] transition-colors hover:bg-[#6E3A48] disabled:opacity-60"
       >
         <Send size={16} />
         {sending ? t("rsvp.sending") : t("rsvp.send")}

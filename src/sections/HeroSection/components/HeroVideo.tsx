@@ -4,7 +4,9 @@ import heroStill from "@/assets/hero-still.webp";
 import openingHero from "@/assets/opening-hero.mp4";
 
 export const INTRO_OPENED_EVENT = "intro:opened"; // envelope tapped
-export const INTRO_FINISHED_EVENT = "intro:finished"; // flaps clear: show the hero text
+export const INTRO_FAMILIES_EVENT = "intro:families"; // flaps clear: show the families' invitation
+export const INTRO_LEAVING_EVENT = "intro:leaving"; // video about to repeat: the invitation fades
+export const INTRO_FINISHED_EVENT = "intro:finished"; // video repeats: show the names
 
 // The envelope opening and the looping hero are ONE video in ONE player, so there is
 // no swap (and no possible jump or zoom) between them on any phone.
@@ -12,6 +14,11 @@ export const INTRO_FINISHED_EVENT = "intro:finished"; // flaps clear: show the h
 //   LOOP_START -> end  the hero scene; its end dissolves back to that same first frame
 const REVEAL_AT = 1;
 const LOOP_START = 1.456;
+// The families' invitation stays for the whole first run of the video, and the couple's
+// names come in as it repeats.
+const LEAVE_BEFORE_END = 0.6; // seconds: one text hands over to the other, with no empty moment
+const FIRST_RUN = 8450; // ms from REVEAL_AT to the end, for when there is no video
+const LATEST = 12000; // ms: if the video gets stuck, the names come in anyway
 
 // iPhones don't download a video until it is played, so the first tap would have to wait.
 const isIOS = () =>
@@ -32,6 +39,9 @@ export const HeroVideo = () => {
     let revealed = false;
     let watch = 0;
     let safety = 0;
+    let left = false;
+    let finished = false;
+    let timers: number[] = [];
 
     // iPhone: download the whole video now, while the guest looks at the closed envelope.
     // If they tap before it is ready, the normal streaming source is used as before.
@@ -51,16 +61,32 @@ export const HeroVideo = () => {
 
     video.muted = true; // the video has no sound; phones also require this to play inline
 
-    const reveal = () => {
+    const leave = () => {
+      if (left) return;
+      left = true;
+      window.clearInterval(watch);
+      window.dispatchEvent(new Event(INTRO_LEAVING_EVENT));
+    };
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach((id) => window.clearTimeout(id));
+      leave();
+      window.dispatchEvent(new Event(INTRO_FINISHED_EVENT));
+    };
+    const reveal = (latest = LATEST) => {
       if (revealed) return;
       revealed = true;
-      window.clearInterval(watch);
       window.clearTimeout(safety);
-      window.dispatchEvent(new Event(INTRO_FINISHED_EVENT));
+      window.dispatchEvent(new Event(INTRO_FAMILIES_EVENT));
+      timers = [
+        window.setTimeout(leave, latest - LEAVE_BEFORE_END * 1000),
+        window.setTimeout(finish, latest),
+      ];
     };
     const useStill = () => {
       setStill(true);
-      reveal();
+      reveal(FIRST_RUN);
     };
 
     const open = () => {
@@ -78,6 +104,7 @@ export const HeroVideo = () => {
       video.play().catch(useStill);
       watch = window.setInterval(() => {
         if (video.currentTime >= REVEAL_AT) reveal();
+        if (video.currentTime >= video.duration - LEAVE_BEFORE_END) leave();
       }, 16);
       // Very slow connection: never leave a guest stuck on the envelope.
       safety = window.setTimeout(useStill, 8000);
@@ -89,6 +116,7 @@ export const HeroVideo = () => {
     const loop = () => {
       video.currentTime = LOOP_START;
       video.play().catch(() => undefined);
+      finish();
     };
     // Phones pause video when the guest switches apps; carry on when they return.
     const resume = () => {
@@ -106,6 +134,7 @@ export const HeroVideo = () => {
       if (blobUrl) URL.revokeObjectURL(blobUrl);
       window.clearInterval(watch);
       window.clearTimeout(safety);
+      timers.forEach((id) => window.clearTimeout(id));
       window.removeEventListener(INTRO_OPENED_EVENT, open);
       video.removeEventListener("timeupdate", onTime);
       video.removeEventListener("ended", loop);

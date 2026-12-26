@@ -18,7 +18,7 @@ export const ScheduleTimeline = () => {
       {/* Center vertical timeline line */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-1/2 top-0 w-[1px] -translate-x-1/2 bg-[#4A2236]/25"
+        className="absolute bottom-0 left-1/2 top-0 w-[1px] -translate-x-1/2 bg-[#5B2D39]/25"
       />
 
       <ul className="relative flex flex-col">

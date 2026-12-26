@@ -15,7 +15,7 @@ type Particle = {
   maxLife: number;
 };
 
-const COLORS = ["#FAF6F2", "#E8B8C0", "#681F31", "#7C9054", "#F0CFD4", "#4A2236"];
+const COLORS = ["#FAF6F2", "#E8B8C0", "#681F31", "#7C9054", "#F0CFD4", "#5B2D39"];
 
 export const ConfettiBurst = ({ active }: { active: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);

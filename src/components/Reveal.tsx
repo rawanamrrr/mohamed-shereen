@@ -38,7 +38,7 @@ export const Reveal = ({
   trigger = "scroll",
 }: RevealProps) => {
   const ref = useRef<HTMLElement>(null);
-  const [shown, setShown] = useState(prefersReducedMotion());
+  const [shown, setShown] = useState(trigger === "scroll" && prefersReducedMotion());
 
   useEffect(() => {
     if (shown) return;
@@ -67,17 +67,20 @@ export const Reveal = ({
     return () => observer.disconnect();
   }, [shown, trigger]);
 
+  // Hero text still waits its turn with reduced motion, but only fades.
+  const look = trigger === "intro" && prefersReducedMotion() ? "fade" : variant;
+
   return (
     <Tag
       ref={ref}
       className={`transition-[opacity,transform,filter] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         shown
-          ? variant === "fade"
+          ? look === "fade"
             ? "opacity-100"
-            : variant === "bloom"
+            : look === "bloom"
               ? "opacity-100 translate-y-0 blur-0"
               : "opacity-100 translate-y-0 scale-100"
-          : hidden[variant]
+          : hidden[look]
       } ${className}`}
       style={{ transitionDuration: `${duration}s`, transitionDelay: `${delay}s` }}
     >
