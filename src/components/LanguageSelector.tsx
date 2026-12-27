@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n";
-import { INTRO_FINISHED_EVENT } from "@/sections/HeroSection/components/HeroVideo";
+import { INTRO_FAMILIES_EVENT } from "@/sections/HeroSection/components/HeroVideo";
 
 export const LanguageSelector = () => {
   const { lang, setLang, t } = useLanguage();
-  // Hidden while the intro video is showing.
+  // Hidden on the closed envelope; appears with the first hero text (the families).
+  // z-[75]: during the intro the hero itself sits at z-[70].
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const show = () => setVisible(true);
-    window.addEventListener(INTRO_FINISHED_EVENT, show);
-    return () => window.removeEventListener(INTRO_FINISHED_EVENT, show);
+    window.addEventListener(INTRO_FAMILIES_EVENT, show);
+    return () => window.removeEventListener(INTRO_FAMILIES_EVENT, show);
   }, []);
 
   return (
@@ -18,7 +19,7 @@ export const LanguageSelector = () => {
       dir="ltr"
       role="group"
       aria-label={t("lang.switchTo")}
-      className={`fixed top-4 right-4 z-[60] transition-opacity duration-700 delay-700 ${visible ? "opacity-100" : "pointer-events-none opacity-0"} flex overflow-hidden rounded-full bg-[#5B2D39]/95 text-xs font-black text-[#FAF6F2] shadow-lg backdrop-blur-sm`}
+      className={`fixed top-4 right-4 z-[75] transition-opacity duration-700 delay-200 ${visible ? "opacity-100" : "pointer-events-none opacity-0"} flex overflow-hidden rounded-full bg-[#5B2D39]/95 text-xs font-black text-[#FAF6F2] shadow-lg backdrop-blur-sm`}
     >
       {(["en", "ar"] as const).map((code) => (
         <button

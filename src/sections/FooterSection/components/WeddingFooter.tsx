@@ -1,10 +1,11 @@
 import { Heart } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n";
+import { HeroName } from "@/sections/HeroSection/components/HeroName";
 import footerVenue from "@/assets/venue-alexandria-wide.webp";
 
 export const WeddingFooter = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <footer
       className="relative bg-cover bg-bottom box-border caret-transparent flex flex-col justify-start min-h-[560px] md:min-h-[max(820px,85vw)] outline-[3px] text-center"
@@ -36,9 +37,20 @@ export const WeddingFooter = () => {
             alt="Rings"
             className="box-border caret-transparent max-w-full w-20 mb-2 mx-auto md:w-24"
           />
-          <p className="text-3xl box-border caret-transparent leading-9 mt-1 mb-1 font-names">
-            {t("names.first")} {t("names.and")} {t("names.second")}
-          </p>
+          {/* Same lettering and colour as the names in the hero. */}
+          {lang === "en" ? (
+            <p className="my-4 flex items-end justify-center gap-[0.22em] text-[min(44px,11.2vw)] text-[#490b1b] md:my-6 md:text-7xl">
+              <HeroName shape="first" label={t("names.first")} />
+              <span className="mb-[0.12em] text-[0.55em]">
+                <HeroName shape="amp" label={t("names.and")} />
+              </span>
+              <HeroName shape="second" label={t("names.second")} />
+            </p>
+          ) : (
+            <p className="my-2 font-names text-5xl leading-[1.7] text-[#490b1b] md:text-7xl md:leading-[1.7]">
+              {t("names.first")} <span className="mx-[0.35em] text-[0.55em]">{t("names.and")}</span> {t("names.second")}
+            </p>
+          )}
           <p className="text-sm box-border caret-transparent tracking-[0.35px] leading-5 text-[#7A4250]">
             {t("hero.date")}
           </p>

@@ -1,12 +1,16 @@
-import { ChevronDown } from "lucide-react";
+import type { MouseEvent } from "react";
+import { ChevronUp } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n";
 
 export const HeroRsvpButton = () => {
   const { t } = useLanguage();
 
-  const scrollToRsvp = () => {
-    document.getElementById("rsvp")?.scrollIntoView({ behavior: "smooth" });
+  // Tapping does the same as swiping: it moves on to the section after the hero.
+  const scrollToNext = (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget
+      .closest("section")
+      ?.nextElementSibling?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -20,15 +24,15 @@ export const HeroRsvpButton = () => {
     >
       <button
         type="button"
-        onClick={scrollToRsvp}
+        onClick={scrollToNext}
         className="hero-text items-center bg-transparent caret-transparent gap-x-2 flex flex-col outline-[3px] gap-y-2 text-center p-0 hover:opacity-80 transition-opacity cursor-pointer"
       >
-        <span className="text-[15px] font-bold box-border caret-transparent block tracking-[1px] ltr:pl-[1px] max-[379px]:text-[13px] max-[379px]:tracking-[0.8px] max-[339px]:text-[11px] max-[339px]:tracking-[0.5px] leading-4 min-h-[auto] min-w-[auto] outline-[3px] uppercase">
-          {t("hero.rsvp")}
-        </span>
         <div className="animate-soft-bounce box-border caret-transparent min-h-[auto] min-w-[auto] outline-[3px]">
-          <ChevronDown size={20} strokeWidth={3} />
+          <ChevronUp size={20} strokeWidth={3} />
         </div>
+        <span className="text-[15px] font-bold box-border caret-transparent block tracking-[1px] ltr:pl-[1px] max-[379px]:text-[13px] max-[379px]:tracking-[0.8px] max-[339px]:text-[11px] max-[339px]:tracking-[0.5px] leading-4 min-h-[auto] min-w-[auto] outline-[3px] uppercase">
+          {t("hero.swipe")}
+        </span>
       </button>
     </Reveal>
   );

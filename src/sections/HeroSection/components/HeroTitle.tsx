@@ -1,14 +1,15 @@
 import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n";
 import { HeroName } from "@/sections/HeroSection/components/HeroName";
+import { heroDateLine, heroSmallLine, heroTextBox, heroTopLine } from "@/sections/HeroSection/heroLines";
 
 export const HeroTitle = () => {
   const { t, lang } = useLanguage();
   // Fixed-height boxes, so the names sit where the text did.
   const nameBox = "flex h-[127px] items-center justify-center text-6xl md:h-32 md:text-8xl";
   return (
-    <div className="hero-text relative top-4 [@media(max-height:600px)]:-top-3 md:-top-4 items-center box-border caret-transparent flex flex-col min-h-[auto] min-w-[auto] outline-[3px] text-center z-10">
-      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0} className="relative top-2 [@media(max-height:600px)]:top-6 md:-top-2 text-base font-bold box-border caret-transparent tracking-[1.2px] ltr:pl-[1.2px] md:ltr:pl-[17px] leading-5 min-h-[auto] min-w-[auto] outline-[3px] uppercase mb-4 md:text-lg md:tracking-[6.3px] md:leading-7">
+    <div className={heroTextBox}>
+      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0} className={heroTopLine}>
         {t("hero.theWeddingOf")}
       </Reveal>
       <div className="text-6xl box-border caret-transparent leading-[75px] min-h-[auto] min-w-[auto] outline-[3px] font-classic_script_mn md:text-8xl md:leading-[96px]">
@@ -22,13 +23,13 @@ export const HeroTitle = () => {
           {lang === "en" ? <HeroName shape="second" label={t("names.second")} /> : t("names.second")}
         </Reveal>
       </div>
-      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0.68} className="text-base font-bold box-border caret-transparent tracking-[1.6px] ltr:pl-[1.6px] md:ltr:pl-[15px] leading-5 min-h-[auto] min-w-[auto] outline-[3px] uppercase mt-5 md:text-lg md:tracking-[4.5px] md:leading-7">
+      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0.68} className={heroDateLine}>
         {t("hero.date")}
       </Reveal>
-      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0.8} className="text-base font-bold box-border caret-transparent tracking-[1.6px] ltr:pl-[1.6px] md:ltr:pl-[15px] leading-5 min-h-[auto] min-w-[auto] outline-[3px] uppercase mt-1.5 md:text-lg md:tracking-[4.5px] md:leading-7">
+      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0.8} className={heroSmallLine}>
         {t("hero.time")}
       </Reveal>
-      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0.92} className="text-base font-bold box-border caret-transparent tracking-[1.6px] ltr:pl-[1.6px] md:ltr:pl-[15px] leading-5 min-h-[auto] min-w-[auto] outline-[3px] uppercase mt-1.5 md:text-lg md:tracking-[4.5px] md:leading-7">
+      <Reveal as="p" trigger="intro" variant="bloom" duration={1.1} delay={0.92} className={heroSmallLine}>
         {t("hero.inShaaAllah")}
       </Reveal>
     </div>

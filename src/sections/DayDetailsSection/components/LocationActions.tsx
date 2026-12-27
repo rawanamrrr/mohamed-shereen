@@ -3,7 +3,7 @@ import { useLanguage } from "@/i18n";
 
 const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Hilton+Alexandria+Corniche";
 // .ics file: opens in the phone's own calendar app (Apple Calendar, Samsung, etc.).
-// Times are in UTC: 2:00-7:30 PM Egypt time (UTC+2) on Friday 8 Jan 2027.
+// Times are in UTC: 2:30-7:30 PM Egypt time (UTC+2) on Friday 8 Jan 2027.
 const CRLF = String.fromCharCode(13, 10);
 const icsLines = [
   "BEGIN:VCALENDAR",
@@ -13,7 +13,7 @@ const icsLines = [
   "BEGIN:VEVENT",
   "UID:wedding-mohamed-shereen-20270108@invitation",
   "DTSTAMP:20261223T000000Z",
-  "DTSTART:20270108T120000Z",
+  "DTSTART:20270108T123000Z",
   "DTEND:20270108T173000Z",
   "SUMMARY:Wedding - Mohamed & Shereen",
   "LOCATION:Hilton Alexandria Corniche - 544 El Geish Road, Alexandria, Egypt",

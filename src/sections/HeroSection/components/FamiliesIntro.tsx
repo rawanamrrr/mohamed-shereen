@@ -7,11 +7,19 @@ import {
   INTRO_FINISHED_EVENT,
   INTRO_LEAVING_EVENT,
 } from "@/sections/HeroSection/components/HeroVideo";
+import {
+  heroDateLine,
+  heroNamesHeight,
+  heroSmallLine,
+  heroTextBox,
+  heroTopLine,
+} from "@/sections/HeroSection/heroLines";
 
 // First scene of the hero: the two families' invitation. It drops in as the
 // envelope opens, stays while the video plays through, and melts away just before the
 // video repeats and the couple's names appear (HeroVideo sends these moments).
 
+// "left" and "right" are the sides in English; Arabic mirrors them.
 const NAMES = {
   left: { first: "yahia", last: "sharabash" },
   right: { first: "nagy", last: "abouelhana" },
@@ -67,27 +75,22 @@ export const FamiliesIntro = () => {
 
   if (phase === "gone") return null;
 
-  const small =
-    "text-base font-bold uppercase leading-6 tracking-[1.6px] max-[339px]:text-sm md:text-lg md:tracking-[4.5px] md:leading-7";
-  // Keeps the names off the dark drapes; the Arabic ones are shorter, so they come in further.
-  const inset = lang === "ar" ? "mx-[11%]" : "mx-[5.5%] md:mx-[2.5%]";
   const family = (side: "left" | "right") => (
     <div dir={lang === "ar" ? "rtl" : "ltr"}>
-      {/* The right one is nudged sideways, clear of the palm tree behind it. */}
       <p
-        className={`relative text-base font-bold leading-6 md:text-xl ${side === "right" ? "left-8 md:-left-12" : ""}`}
+        className="text-base font-bold leading-6 md:text-xl"
         style={{ textShadow: "none" }}
       >
         {t("hero.familyTitle")}
       </p>
       {lang === "en" ? (
-        <div className="mt-1.5 text-[clamp(36px,11vw,52px)] md:mt-2 md:text-6xl">
+        <div className="mt-1.5 text-[clamp(28px,9.7vw,46px)] md:mt-2 md:text-[62px]">
           <FamilyName shape={NAMES[side].first} label={t(`hero.family.${side}.first`)} />
           <div className="h-[0.42em]"></div>
           <FamilyName shape={NAMES[side].last} label={t(`hero.family.${side}.last`)} />
         </div>
       ) : (
-        <div className="font-names text-[clamp(36px,11vw,52px)] leading-[1.15] md:text-6xl md:leading-[1.15]">
+        <div className="font-names text-[clamp(34px,11.8vw,56px)] leading-[1.15] md:text-[68px] md:leading-[1.15]">
           <span className="block">{t(`hero.family.${side}.first`)}</span>
           <span className="block whitespace-nowrap">{t(`hero.family.${side}.last`)}</span>
         </div>
@@ -96,37 +99,45 @@ export const FamiliesIntro = () => {
   );
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2.5 pb-[calc(var(--hero-h)*0.05)] md:pb-0 md:pt-[calc(var(--hero-h)*0.04)]">
-      <div className="hero-text relative w-full max-w-[430px] px-2 text-center md:max-w-[560px]">
+    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2.5">
+      <div className={`${heroTextBox} w-full max-w-[430px] md:max-w-[560px]`}>
         <Line phase={phase} enter={0} leave={0}>
-          <p className={small}>{t("hero.familiesOf")}</p>
+          <p className={heroTopLine}>{t("hero.familiesOf")}</p>
         </Line>
-        {/* Stepped: left family on top, "&" in the middle, right family lower. The sides
-            are the same in both languages. Equal space above and below keeps them centred
-            between the two sentences. */}
-        <div dir="ltr" className="my-[calc(36px+var(--hero-h)*0.065)] flex flex-col [@media(max-height:600px)]:my-[calc(22px+var(--hero-h)*0.065)] md:my-[calc(36px+var(--hero-h)*0.11)]">
-          <Line phase={phase} enter={0.25} leave={0.06} className={`self-start ${inset}`}>
-            {family("left")}
-          </Line>
-          <Line
-            phase={phase}
-            enter={0.45}
-            leave={0.09}
-            className="relative z-10 -mb-[4.1rem] mt-3 flex justify-center text-4xl max-[339px]:text-3xl md:-mb-20 md:mt-4 md:text-5xl"
-          >
-            {lang === "en" ? (
-              <HeroName shape="amp" label={t("names.and")} />
-            ) : (
-              <span className="font-names leading-none">{t("names.and")}</span>
-            )}
-          </Line>
-          <Line phase={phase} enter={0.6} leave={0.12} className={`self-end ${inset}`}>
-            {family("right")}
-          </Line>
+        {/* Both families on one line with "&" between them; the first is on the left in
+            English and on the right in Arabic. Sized to stay between the dark drapes. The
+            padding centres them between the two sentences. */}
+        <div
+          dir={lang === "ar" ? "rtl" : "ltr"}
+          className={`${heroNamesHeight} flex items-center justify-center pt-3 [@media(max-height:600px)]:pt-7 md:pt-0`}
+        >
+          <div className="flex items-end justify-center gap-[clamp(6px,2vw,12px)] md:gap-4">
+            <Line phase={phase} enter={0.25} leave={0.06}>
+              {family("left")}
+            </Line>
+            <Line
+              phase={phase}
+              enter={0.45}
+              leave={0.09}
+              className={`text-[clamp(20px,6vw,30px)] md:text-4xl ${lang === "en" ? "mb-[1.05em]" : "mb-[2.1em]"}`}
+            >
+              {lang === "en" ? (
+                <HeroName shape="amp" label={t("names.and")} />
+              ) : (
+                <span className="block font-names leading-none">{t("names.and")}</span>
+              )}
+            </Line>
+            <Line phase={phase} enter={0.6} leave={0.12}>
+              {family("right")}
+            </Line>
+          </div>
         </div>
         <Line phase={phase} enter={0.9} leave={0.18}>
-          <p className={small}>{t("hero.inviteYou")}</p>
+          <p className={`${heroDateLine} max-[339px]:text-sm`}>{t("hero.inviteYou")}</p>
         </Line>
+        {/* Room for the couple's last two lines, so both texts start at the same height. */}
+        <p aria-hidden="true" className={`${heroSmallLine} invisible`}>&nbsp;</p>
+        <p aria-hidden="true" className={`${heroSmallLine} invisible`}>&nbsp;</p>
       </div>
     </div>
   );
